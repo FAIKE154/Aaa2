@@ -1,0 +1,29 @@
+name: Compile PAWN -> AMX
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup PAWN compiler
+        uses: wopox1337/setup-amxxpawn@v1
+
+      - name: Create build dir
+        run: mkdir -p build
+
+      - name: Compile .pwn to .amx
+        run: |
+          # ajuste o caminho do pawncc conforme documentacao da action se necessário
+          ./pawncc src/inventory.pwn -o build/inventory.amx
+
+      - name: Upload AMX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventory_trade_complete_for_user-amx
+          path: build/inventory_trade_complete_for_user.amx
